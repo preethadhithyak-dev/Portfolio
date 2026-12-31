@@ -1,0 +1,42 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import HomePage from './pages/HomePage';
+import WorkPage from './pages/WorkPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import StudioPage from './pages/StudioPage';
+import ContactPage from './pages/ContactPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="relative flex min-h-screen flex-col bg-void-950 text-silver-100">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-40 bg-film-grain opacity-35 mix-blend-overlay"
+        />
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/work/:slug" element={<ProjectDetailPage />} />
+            <Route path="/studio" element={<StudioPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
+}
