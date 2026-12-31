@@ -30,6 +30,10 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/work" element={<WorkPage />} />
+            <Route path="/videos" element={<WorkPage />} />
+            <Route path="/posters" element={<WorkPage />} />
+            <Route path="/wallpapers" element={<WorkPage />} />
+            <Route path="/motion-graphics" element={<WorkPage />} />
             <Route path="/work/:slug" element={<ProjectDetailPage />} />
             <Route path="/studio" element={<StudioPage />} />
             <Route path="/contact" element={<ContactPage />} />
