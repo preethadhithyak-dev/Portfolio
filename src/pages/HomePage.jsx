@@ -61,7 +61,25 @@ export default function HomePage() {
           },
         });
       }
-    }, heroRef);
+
+      gsap.utils.toArray('.gsap-section-reveal').forEach((section) => {
+        gsap.fromTo(
+          section,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 85%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, heroRef.current?.parentElement || undefined);
 
     return () => ctx.revert();
   }, []);
@@ -237,19 +255,23 @@ export default function HomePage() {
       </section>
 
       {/* Clients */}
-      <section className="border-t hairline-border bg-void-950 py-16">
+      <section className="gsap-section-reveal border-t hairline-border bg-void-950 py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver-600">
             Trusted By Agencies &amp; Brands
           </p>
           <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-            {CLIENTS.map((client) => (
-              <div
+            {CLIENTS.map((client, idx) => (
+              <motion.div
                 key={client}
-                className="flex items-center justify-center border hairline-border bg-void-900 py-5 font-display text-xs font-semibold tracking-[0.2em] uppercase text-silver-400"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-center border hairline-border bg-void-900 py-5 font-display text-xs font-semibold tracking-[0.2em] uppercase text-silver-400 transition-colors hover:border-titanium-400/40 hover:text-silver-100"
               >
                 {client}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
