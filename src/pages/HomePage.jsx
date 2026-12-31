@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion } from 'framer-motion';
 import { Play, ArrowUpRight, Film, Layers, Sparkles } from 'lucide-react';
 import ProjectCard from '../components/ui/ProjectCard';
 import ShowreelModal from '../components/ui/ShowreelModal';
@@ -49,8 +50,8 @@ export default function HomePage() {
     const ctx = gsap.context(() => {
       if (heroMediaRef.current) {
         gsap.to(heroMediaRef.current, {
-          yPercent: 16,
-          scale: 1.06,
+          yPercent: 14,
+          scale: 1.05,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
@@ -67,76 +68,126 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero Section */}
+      {/* Full-Screen Cinematic Hero */}
       <section
         ref={heroRef}
-        className="relative flex min-h-screen items-end overflow-hidden pt-28 pb-16 lg:pb-24"
+        className="relative flex min-h-screen flex-col justify-end overflow-hidden pt-28 pb-14 lg:pb-20"
       >
+        {/* Full-screen cinematic background */}
         <div ref={heroMediaRef} className="absolute inset-0 -z-10">
           <img
             src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=2000&q=80"
-            alt="Cinema production frame"
-            className="h-full w-full object-cover opacity-45"
+            alt="Deviser Visuals cinema production frame"
+            className="h-full w-full object-cover opacity-40"
           />
           <div className="cinema-vignette absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-void-950 via-void-950/35 to-transparent" />
         </div>
 
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <div className="max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-amberfilm-400">
-              Creative Production &amp; Post Studio
-            </p>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-alabaster-50 sm:text-6xl lg:text-7xl text-balance">
-              We cut{' '}
-              <span className="font-serif italic font-normal text-amberfilm-400">
-                rhythm
-              </span>{' '}
-              into light and motion.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-alabaster-200/85 sm:text-lg">
-              KINOFORM is an independent editorial, motion graphics, and visual
-              storytelling studio crafting commercial films, title sequences, and
-              brand anthems.
-            </p>
+          <div className="max-w-5xl">
+            {/* Professional Editor Designation */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="font-mono text-[11px] uppercase tracking-[0.26em] text-titanium-400"
+            >
+              Lead Film Editor &amp; Motion Director
+            </motion.p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            {/* Large Creative Brand Typography */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 font-display text-5xl font-bold leading-[0.95] tracking-tight text-silver-50 sm:text-7xl lg:text-[6.5rem]"
+            >
+              DEVISER{' '}
+              <span className="font-serif italic font-normal text-silver-200">
+                VISUALS
+              </span>
+            </motion.h1>
+
+            {/* Short Creative Tagline */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-lg text-base font-light leading-relaxed text-silver-200/85 sm:text-lg"
+            >
+              Crafting rhythm, tension, and visual permanence for cinema and
+              culture.
+            </motion.p>
+
+            {/* Explore My Work + Watch Reel */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-10 flex flex-wrap items-center gap-4"
+            >
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2.5 bg-silver-50 px-7 py-3.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-void-950 transition hover:bg-titanium-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-titanium-400"
+              >
+                Explore My Work
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+
               <button
                 type="button"
                 onClick={() => setReelOpen(true)}
-                className="inline-flex items-center gap-3 rounded-full bg-amberfilm-400 px-6 py-3.5 text-xs font-mono font-semibold uppercase tracking-widest text-obsidian-950 transition hover:bg-amberfilm-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberfilm-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950"
+                className="inline-flex items-center gap-2.5 border border-silver-100/20 bg-void-900/70 px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.2em] text-silver-100 transition hover:border-titanium-400 hover:text-titanium-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-titanium-400"
               >
-                <Play className="h-4 w-4 fill-current" />
-                Watch 2026 Reel
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Watch Reel
               </button>
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-alabaster-100/20 bg-obsidian-900/60 px-6 py-3.5 text-xs font-mono uppercase tracking-widest text-alabaster-100 backdrop-blur-sm transition hover:border-amberfilm-400 hover:text-amberfilm-400"
-              >
-                Explore Archive
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+            </motion.div>
           </div>
+
+          {/* Subtle Scroll Indicator */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+            className="mt-16 flex items-center justify-between border-t hairline-border pt-6"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-silver-600">
+              24.00 FPS — REC.709
+            </span>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-silver-400">
+                Scroll
+              </span>
+              <span className="relative h-6 w-[1px] overflow-hidden bg-void-700">
+                <motion.span
+                  animate={{ y: ['-100%', '100%'] }}
+                  transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+                  className="absolute inset-x-0 top-0 h-1/2 bg-titanium-400"
+                />
+              </span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Selected Works */}
-      <section className="border-t hairline-border bg-obsidian-950 py-24 lg:py-32">
+      <section className="border-t hairline-border bg-void-950 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.25em] text-amberfilm-400">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-titanium-400">
                   Selected Works
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-alabaster-50 sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-silver-50 sm:text-4xl">
                   Recent Commissions
                 </h2>
               </div>
               <Link
                 to="/work"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-alabaster-400 hover:text-amberfilm-400 transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-400 hover:text-titanium-300 transition-colors"
               >
                 View All Projects
                 <ArrowUpRight className="h-4 w-4" />
@@ -153,13 +204,13 @@ export default function HomePage() {
       </section>
 
       {/* Capabilities */}
-      <section className="border-t hairline-border bg-obsidian-900/50 py-24 lg:py-28">
+      <section className="border-t hairline-border bg-void-900 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-amberfilm-400">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-titanium-400">
               Capabilities
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-alabaster-50 sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-silver-50 sm:text-4xl">
               End-to-end post-production under one roof.
             </h2>
           </Reveal>
@@ -169,12 +220,12 @@ export default function HomePage() {
               const Icon = cap.icon;
               return (
                 <Reveal key={cap.title} delay={idx * 0.08}>
-                  <div className="h-full rounded-sm border hairline-border bg-obsidian-900 p-8 transition hover:border-amberfilm-400/40">
-                    <Icon className="h-6 w-6 text-amberfilm-400" />
-                    <h3 className="mt-6 font-display text-xl font-semibold text-alabaster-50">
+                  <div className="h-full border hairline-border bg-void-950 p-8 transition hover:border-titanium-400/40">
+                    <Icon className="h-5 w-5 text-titanium-400" />
+                    <h3 className="mt-6 font-display text-xl font-semibold text-silver-50">
                       {cap.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-alabaster-400">
+                    <p className="mt-3 text-sm leading-relaxed text-silver-400">
                       {cap.description}
                     </p>
                   </div>
@@ -186,16 +237,16 @@ export default function HomePage() {
       </section>
 
       {/* Clients */}
-      <section className="border-t hairline-border bg-obsidian-950 py-16">
+      <section className="border-t hairline-border bg-void-950 py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-alabaster-600">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver-600">
             Trusted By Agencies &amp; Brands
           </p>
           <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
             {CLIENTS.map((client) => (
               <div
                 key={client}
-                className="flex items-center justify-center rounded-sm border hairline-border bg-obsidian-900/40 py-5 font-display text-sm font-semibold tracking-widest uppercase text-alabaster-400"
+                className="flex items-center justify-center border hairline-border bg-void-900 py-5 font-display text-xs font-semibold tracking-[0.2em] uppercase text-silver-400"
               >
                 {client}
               </div>
@@ -205,23 +256,23 @@ export default function HomePage() {
       </section>
 
       {/* Closing CTA */}
-      <section className="border-t hairline-border bg-obsidian-950 py-24 lg:py-32">
+      <section className="border-t hairline-border bg-void-950 py-24 lg:py-32">
         <div className="mx-auto max-w-4xl px-6 text-center lg:px-10">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-amberfilm-400">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-titanium-400">
               Now Booking Q1 / Q2
             </p>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-alabaster-50 sm:text-5xl text-balance">
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-silver-50 sm:text-5xl text-balance">
               Have a script, rough cut, or campaign in mind?
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base text-alabaster-400">
+            <p className="mx-auto mt-5 max-w-xl text-base text-silver-400">
               Send over your treatment or timeline. We respond to all production
               inquiries within 24 hours.
             </p>
             <div className="mt-9">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-alabaster-50 px-7 py-3.5 text-xs font-mono font-semibold uppercase tracking-widest text-obsidian-950 transition hover:bg-amberfilm-400"
+                className="inline-flex items-center gap-2 bg-silver-50 px-7 py-3.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-void-950 transition hover:bg-titanium-300"
               >
                 Start a Project Brief
                 <ArrowUpRight className="h-4 w-4" />
